@@ -1,0 +1,38 @@
+  body{
+    overflow-y: hidden;
+  }
+  .main{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+  }
+  .dice {
+    width: 80px;
+    height: 80px;
+    background: rgb(175, 175, 175);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    background: rgb(65, 64, 64);
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  button {
+    padding: 8px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+  }
