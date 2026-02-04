@@ -11,6 +11,21 @@
 const dice = document.getElementById("dice");
 const rolebutton= document.querySelector("button");
 
+// for adding liam's dopamine sound effects
+
+const sound = new Audio("audioblinging.mp3");
+
+function playSound() {
+  sound.currentTime = 0; // rewind so it can play again fast
+  sound.play();
+}
+
+const sound2 = new Audio("Bruuh.mp3");
+
+function playSound2() {
+  sound2.currentTime = 0; // rewind so it can play again fast
+  sound2.play();
+}
 
 // rolling dice face logic
 function roll() {
@@ -24,10 +39,25 @@ function roll() {
   }  
   updateRollHistory(n);
   rollcount++;
+   
+  if(n===1 || n===3 || n===5){
+    dice.style.background= "#db343cff"; 
+    if(n===1){
+    playSound2("Bruuh");
+  }// Blue for even rolls
+  }
+  if(n===6){
+    dice.style.background="linear-gradient(135deg, #65e5f6ff 0%, #e985fdff 100%)";
+    playSound("Audiobling");
+  }
+  if(n===2 || n===4){
+    dice.style.background="#34a6dbff";
+  }
 }
 //update roll history
 
 function updateRollHistory(rollValue) {
+    
   const li = document.createElement("li");
   li.textContent = `Roll ${rollcount + 1}: ${rollValue}`;
   rollhistory.appendChild(li);
@@ -54,3 +84,6 @@ const rollhistory = document.getElementById("rollhistory");
 let historyList = [];
 
 clearButton.addEventListener("click", clearRollHistory);
+
+
+
